@@ -114,6 +114,8 @@ export function Login() {
     state.tag === "submitting" ? state.username : state.inputs.username;
   const password = state.tag === "submitting" ? "" : state.inputs.password;
   return (
+    <>
+    <h2>Login</h2>
     <form onSubmit={handleSubmit}>
       <fieldset disabled={state.tag !== "editing"}>
         <div>
@@ -142,5 +144,6 @@ export function Login() {
       </fieldset>
       {state.tag === "editing" && state.error}
     </form>
+    </>
   );
 }
