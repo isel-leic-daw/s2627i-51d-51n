@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 // const SSE_URL = "https://httpbun.com/sse" // Using the httpbun.com test server
-// const SSE_URL = "api/sse" // Using the synchronous servlet
-const SSE_URL = "api/sse-async" // Using the synchronous servlet
+const SSE_URL = "api/sse" // Using the synchronous servlet
+// const SSE_URL = "api/sse-async" // Using the synchronous servlet
 
 const READY_STATE_MAP = [
     "CONNECTING",
@@ -15,7 +15,7 @@ const READY_STATE_MAP = [
 type HandledEvent =
   | { kind: "error", readyState: string }
   | { kind: "open" }
-  | { kind: "message"; type: string; data: string; lastEventId: string };
+  | { kind: "received-event"; type: string; data: string; lastEventId: string };
 
 export function App() {
   const [events, setEvents] = useState<Array<HandledEvent>>([]);
@@ -34,16 +34,18 @@ export function App() {
       setEvents((it) => [
         ...it,
         {
-          kind: "message",
+          kind: "received-event",
           type: ev.type,
           data: ev.data,
           lastEventId: ev.lastEventId,
         },
       ]);
     }
+    eventSource.addEventListener("ping", handleMessageEvent);
     eventSource.addEventListener("message", handleMessageEvent);
     eventSource.addEventListener("foo", handleMessageEvent);
-    eventSource.addEventListener("ping", handleMessageEvent);
+    eventSource.addEventListener("event-name", handleMessageEvent);
+
     return () => {
       eventSource.close();
     };

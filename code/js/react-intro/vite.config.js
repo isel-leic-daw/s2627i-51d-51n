@@ -1,7 +1,12 @@
 import { defineConfig } from 'vite'
+import { configDefaults } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
+  test: {
+    // Playwright tests are run with `npm run test:e2e`, not with Vitest
+    exclude: [...configDefaults.exclude, 'tests/**'],
+  },
   server: {
     port: 3000,
     proxy: {

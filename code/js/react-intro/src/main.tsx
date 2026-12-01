@@ -6,7 +6,8 @@ import { createRoot } from "react-dom/client";
 //import { App } from "./example-context/App.tsx";
 //import { App } from "./example-context-theme/App.tsx";
 // import { App } from "./example-react-router/App.tsx";
-import { App } from "./example-sse/App.tsx";
+// import { App } from "./example-sse/App.tsx";
+import {App} from "./example-router-authentication/App.tsx"
 
 //console.log("main starting");
 //main()
